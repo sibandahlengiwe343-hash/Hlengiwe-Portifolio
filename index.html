@@ -369,6 +369,16 @@ form.contact { display: grid; gap: 1.1rem; }
 .statement-list strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.35em; line-height: 1.2; margin-bottom: .15em; }
 .note { font-size: .98rem; color: var(--ink-2); margin: 0; }
 .tag { display: inline-block; font: 500 .66rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--green); background: var(--green-soft); padding: .45em .7em; border-radius: 3px; margin-bottom: .8rem; }
+.stage { container-type: inline-size; --gap: clamp(10px, 3vw, 36px); display: flex; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: var(--gap); background: var(--surface); border-radius: 6px; padding: clamp(18px, 3.5vw, 40px) clamp(12px, 3vw, 32px); }
+.stage figure.fig { flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.stage .zoom { display: inline-block; width: auto; max-width: 100%; }
+.stage figure.fig img { width: auto; max-width: 100%; height: var(--h, 440px); aspect-ratio: auto; object-fit: contain; border-radius: 3px; background: #fff; box-shadow: 0 1px 2px rgba(36,39,43,.12), 0 18px 40px -14px rgba(36,39,43,.3); }
+.stage.phone { --h: min(440px, calc((100cqw - (var(--n, 1) - 1) * var(--gap)) / (var(--n, 1) * .5))); }
+.stage.sheet { --h: min(560px, calc(100cqw / .707)); }
+.stage.wide { --h: auto; }
+.stage.wide figure.fig { flex: 1 1 100%; }
+.stage.wide figure.fig img { width: 100%; height: auto; max-height: 560px; }
+.stage .cap { margin-top: 18px; text-align: center; width: 0; min-width: 100%; }
 .slots { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: 28px 20px; }
 .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .swatch .chipc { aspect-ratio: 3/4; border-radius: 4px; background: repeating-linear-gradient(135deg, var(--surface) 0 10px, var(--surface-2) 10px 11px); }
@@ -633,24 +643,24 @@ const PROJECTS = [
     sections: [
       { id: 'problem', title: 'Problem statement', note: '',
         text: 'Many people in our communities experience unreliable electricity, which affects students, nurses and small business owners. Students struggle to attend online lessons and charge their devices, nurses face challenges keeping medical supplies that require refrigeration, and businesses lose customers and sales. When electricity problems occur, finding a reliable and qualified electrician can be difficult, especially during emergencies. This makes it hard for people to get quick assistance and continue with their daily activities.',
-        cols: 3, colsSm: 2, dense: true, slots: [slot('Problem statement screen', PHONE, 'images/powerconnect-problem.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('Problem statement screen', PHONE, 'images/powerconnect-problem.jpg')] },
       { id: 'research', title: 'User research', note: '',
         text: 'I gathered insights by identifying the challenges faced by students, nurses and small business owners due to unreliable electricity. I learned that power interruptions affect online learning, the storage of medical supplies and business operations. I also identified that finding a reliable electrician quickly is a major challenge, especially during emergencies.',
-        cols: 3, colsSm: 2, dense: true, slots: [slot('Research method and key findings', PHONE, 'images/powerconnect-research.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('Research method and key findings', PHONE, 'images/powerconnect-research.jpg')] },
       { id: 'personas', title: 'User personas', note: '', text: 'The user persona created for PowerConnect.',
-        cols: 3, colsSm: 2, dense: true, slots: [slot('Persona one', PHONE, 'images/powerconnect-persona.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('Persona one', PHONE, 'images/powerconnect-persona.jpg')] },
       { id: 'journey', title: 'User journey map', note: '', text: 'The user journey map for PowerConnect.',
-        cols: 3, colsSm: 2, dense: true, slots: [slot('User journey', PHONE, 'images/powerconnect-journey.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('User journey', PHONE, 'images/powerconnect-journey.jpg')] },
       { id: 'ia', title: 'Information architecture', note: '', text: 'The sitemap, information architecture and screen flow for the PowerConnect app.',
-        cols: 1, slots: [{ ...slot('Sitemap, information architecture and screen flow', '424/600', 'images/powerconnect-sitemap-ia.jpg'), frame: true }] },
+        cols: 1, stage: 'sheet', slots: [slot('Sitemap, information architecture and screen flow', '424/600', 'images/powerconnect-sitemap-ia.jpg')] },
       { id: 'wireframes', title: 'Wireframes', note: '', text: 'A wireframe screen for the PowerConnect app.',
-        cols: 3, dense: true, slots: [slot('Wireframe screen 1', PHONE, 'images/powerconnect-wireframe.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('Wireframe screen 1', PHONE, 'images/powerconnect-wireframe.jpg')] },
       { id: 'style', title: 'Brand and style guide', note: '', text: 'The brand and style guide for PowerConnect.',
-        cols: 1, slots: [slot('PowerConnect brand and style guide', '3/2', 'images/powerconnect-style-guide.jpg')] },
+        cols: 1, stage: 'wide', slots: [slot('PowerConnect brand and style guide', '3/2', 'images/powerconnect-style-guide.jpg')] },
       { id: 'ui', title: 'UI designs', note: '', text: 'The final UI screens: log in, home and book an electrician.',
-        cols: 3, dense: true, slots: [slot('Log in screen', PHONE, 'images/powerconnect-ui-login.jpg'), slot('Home screen', PHONE, 'images/powerconnect-ui-home.jpg'), slot('Book an electrician screen', PHONE, 'images/powerconnect-ui-booking.jpg')] },
+        cols: 3, stage: 'phone', slots: [slot('Log in screen', PHONE, 'images/powerconnect-ui-login.jpg'), slot('Home screen', PHONE, 'images/powerconnect-ui-home.jpg'), slot('Book an electrician screen', PHONE, 'images/powerconnect-ui-booking.jpg')] },
       { id: 'prototype', title: 'Prototype', note: '', text: 'The splash screen, the find nearby electricians prototype screen and the request sent confirmation.',
-        cols: 3, dense: true, slots: [slot('Splash screen', PHONE, 'images/powerconnect-splash.jpg'), slot('Prototype: find nearby electricians', PHONE, 'images/powerconnect-prototype.jpg'), slot('Final result: request sent', PHONE, 'images/powerconnect-final.jpg')],
+        cols: 3, stage: 'phone', slots: [slot('Splash screen', PHONE, 'images/powerconnect-splash.jpg'), slot('Prototype: find nearby electricians', PHONE, 'images/powerconnect-prototype.jpg'), slot('Final result: request sent', PHONE, 'images/powerconnect-final.jpg')],
         link: { label: 'Open prototype', url: '' } }
     ]
   },
@@ -889,7 +899,9 @@ function renderProject(p) {
         return `<figure class="fig${sl.frame ? ' framed' : ''}"${sl.span ? ' style="grid-column:1/-1"' : ''}>${zoomable(sl)}<figcaption class="cap">Fig. ${String(fig).padStart(2, '0')} · ${esc(sl.label)}</figcaption></figure>`;
       }).join('');
       const sm = s.colsSm || s.cols;
-      body = `<div class="slots${s.dense ? ' dense' : ''}" style="--cols:${s.cols};--cols-sm:${sm}">${figs}</div>`;
+      body = s.stage
+        ? `<div class="stage ${s.stage}" style="--n:${s.slots.length}">${figs}</div>`
+        : `<div class="slots${s.dense ? ' dense' : ''}" style="--cols:${s.cols};--cols-sm:${sm}">${figs}</div>`;
     }
     if (s.link) {
       body += s.link.url
