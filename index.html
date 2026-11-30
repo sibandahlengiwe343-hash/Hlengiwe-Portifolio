@@ -237,6 +237,8 @@ figure.fig img { width: 100%; aspect-ratio: var(--r, 16/9); object-fit: cover; b
 .thumb > img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
 .proj-visual:hover .thumb, .proj-visual:focus-visible .thumb { box-shadow: 0 18px 40px -18px rgba(36,39,43,.35); }
 .proj-visual:hover .thumb > *, .proj-visual:focus-visible .thumb > * { transform: scale(1.03); }
+.proj-thumbs.fit .thumb { padding: 10px; background: var(--surface-2); }
+.proj-thumbs.fit .thumb > img { object-fit: contain; border-radius: 3px; }
 .proj-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .proj-copy { min-width: 0; }
 .proj-num { font: 400 clamp(3rem, 5vw, 4.25rem)/1 var(--f-display); color: var(--green); opacity: .5; margin: 0 0 1rem; }
@@ -633,6 +635,7 @@ const PHONE = '12/25';   // aspect ratio used for phone screens
 const PROJECTS = [
   {
     slug: 'powerconnect',
+    thumbFit: true,
     title: 'PowerConnect',
     category: 'UX/UI Product Design',
     summary: 'A mobile app concept that helps people quickly find a reliable electrician when they have electricity problems.',
@@ -860,12 +863,12 @@ function certCard(c) {
 
 function projectCard(p, i) {
   const n = String(i + 1).padStart(2, '0');
-  const thumbs = (p.gallery || []).map(g => `<div class="thumb"><img src="${esc(g.src)}" alt="${esc(g.label)}" loading="lazy" decoding="async" style="--r:1/1;object-position:50% 30%"></div>`).join('');
+  const thumbs = (p.gallery || []).map(g => `<div class="thumb"><img src="${esc(g.src)}" alt="${esc(g.label)}" loading="lazy" decoding="async" style="--r:${p.thumbFit ? '12/25' : '1/1'};object-position:50% 30%"></div>`).join('');
   const tags = (p.deliverables || '').split(', ').filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
   return `<article class="proj" data-reveal>
     <a class="proj-visual" href="#${p.slug}" aria-label="Open the ${esc(p.title)} case study">
       <div class="thumb">${media({ ...p.cover, ratio: '3/2' })}</div>
-      ${thumbs ? `<div class="proj-thumbs">${thumbs}</div>` : ''}
+      ${thumbs ? `<div class="proj-thumbs${p.thumbFit ? ' fit' : ''}">${thumbs}</div>` : ''}
     </a>
     <div class="proj-copy">
       <p class="proj-num" aria-hidden="true">${n}</p>
